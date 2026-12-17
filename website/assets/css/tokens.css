@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  --tora-black: #000;
+  --tora-surface: #090909;
+  --tora-surface-raised: #111;
+  --tora-line-subtle: #181818;
+  --tora-line-soft: #202020;
+  --tora-line: #222;
+  --tora-line-popup: #262626;
+  --tora-line-strong: #333;
+  --tora-line-emphasis: #444;
+  --tora-fg: #fff;
+  --tora-fg-soft: #f5f5f5;
+  --tora-fg-control: #eee;
+  --tora-fg-error: #ddd;
+  --tora-muted-soft: #bbb;
+  --tora-muted-control: #aaa;
+  --tora-muted-bright: #999;
+  --tora-muted: #888;
+  --tora-muted-dim: #777;
+  --tora-muted-faint: #666;
+  --tora-muted-ghost: #555;
+  --tora-hover: #d8d8d8;
+}

@@ -1,0 +1,76 @@
+.shortcut-recorder {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.8fr) minmax(180px, 1.2fr);
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 18px;
+  color: var(--tora-muted-control);
+  font-size: 0.78rem;
+}
+
+.shortcut-label { min-width: 0; }
+
+.shortcut-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--tora-line-strong);
+  border-radius: 0;
+  background: var(--tora-surface);
+  color: var(--tora-fg-control);
+  cursor: pointer;
+}
+
+.shortcut-button:hover:not(:disabled),
+.shortcut-button[aria-pressed="true"] { border-color: var(--tora-fg); }
+
+.shortcut-button:focus-visible {
+  border-color: var(--tora-fg);
+  outline: 1px solid var(--tora-fg);
+  outline-offset: 2px;
+}
+
+.shortcut-button:disabled { cursor: default; opacity: 0.45; }
+.shortcut-button kbd { overflow: hidden; font: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.shortcut-button > span { color: var(--tora-muted-dim); font-size: 0.66rem; text-transform: uppercase; }
+
+.shortcut-message {
+  grid-column: 2;
+  min-height: 1em;
+  color: var(--tora-muted-dim);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.shortcut-recorder.is-compact {
+  display: block;
+  margin: 0;
+}
+
+.shortcut-recorder.is-compact .shortcut-button {
+  width: auto;
+  min-width: 154px;
+}
+
+.shortcut-recorder.is-compact .shortcut-button kbd { margin-right: 18px; }
+.shortcut-recorder.is-compact .shortcut-message { display: block; max-width: 220px; margin-top: 6px; text-align: right; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .shortcut-recorder:not(.is-compact) { grid-template-columns: 1fr; }
+  .shortcut-recorder:not(.is-compact) .shortcut-message { grid-column: 1; }
+}

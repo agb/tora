@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToraText · Free desktop translator for Windows and Ubuntu</title>
+    <meta name="description" content="Translate selected text in any app with a keyboard shortcut. Download ToraText for Windows or Ubuntu, choose a target language and use your own API key.">
+    <meta property="og:title" content="ToraText · Free desktop translator for Windows and Ubuntu">
+    <meta property="og:description" content="Select text, press Ctrl + Alt + C and review the translation in a popup. Bring your own API key.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#000000">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ToraText",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": ["Windows", "Ubuntu Linux"],
+        "downloadUrl": "https://github.com/agb/tora/releases/latest",
+        "license": "https://github.com/agb/tora/blob/main/LICENSE",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  </head>
+  <body>
+    <header class="nav wrap">
+      <a class="brand" href="#top" aria-label="ToraText home">TORATEXT</a>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a class="download" href="#download">Download</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="title">
+        <div>
+          <p class="label">Free desktop translator</p>
+          <h1 id="title">Select text.<br>Translate.</h1>
+        </div>
+        <div id="download">
+          <p class="intro">Press <kbd>Ctrl + Alt + C</kbd> to translate a selection without leaving your app. Review the result in a popup, then copy it or apply it in a supported editor.</p>
+          <a class="cta" href="https://github.com/agb/tora/releases/latest/download/ToraText-Setup-x64.exe">Windows <span>x64 · .exe ↓</span></a>
+          <a class="cta" href="https://github.com/agb/tora/releases/latest/download/tora-text-amd64.deb">Ubuntu <span>amd64 · .deb ↓</span></a>
+          <p class="note">ToraText is free and open source. Translation requires your own API key. Your provider may charge for usage.</p>
+        </div>
+      </section>
+
+      <section class="steps wrap" id="how" aria-labelledby="how-heading">
+        <h2 class="label" id="how-heading">How it works</h2>
+        <ol>
+          <li><span>01</span><p>Choose a provider and add your key in Settings.</p></li>
+          <li><span>02</span><p>Select text and press <kbd>Ctrl + Alt + C</kbd>.</p></li>
+          <li><span>03</span><p>Review the translation. Choose Copy or Apply.</p></li>
+        </ol>
+      </section>
+
+      <section class="details wrap" aria-label="Product details">
+        <article><h2 class="label">Providers</h2><p>OpenAI, DeepSeek, Anthropic, Google Gemini and Google Cloud Translation.</p></article>
+        <article><h2 class="label">Privacy</h2><p>Text goes to your chosen provider. Optional grammar checks can also send text to LanguageTool. Keys stay in your system keyring.</p></article>
+        <article><h2 class="label">Desktop shortcuts</h2><p>On Windows, you can also copy twice to translate. On Wayland, use Copy and paste the result yourself.</p></article>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>TORATEXT</span>
+      <a href="https://github.com/agb/tora">GitHub</a>
+      <a href="https://github.com/agb/tora/releases/latest">Release notes &amp; checksums</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement to the desktop translation workflow.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe your workflow and platform. Use fictional examples without keys or personal text.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: How should ToraText help?
+    validations:
+      required: true

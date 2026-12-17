@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: sudo apt-get update && sudo apt-get install -y dbus-daemon gnome-keyring
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run type-check
+      - run: npm test -- --runInBand
+      - run: npm run build
+      - run: xvfb-run -a npm run test:e2e
+      - run: npm run pack -- --linux dir
+      - run: xvfb-run -a npm run test:packaged -- release/linux-unpacked/tora-text
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit
+      - run: npm run dist -- --linux deb --x64 --prepackaged release/linux-unpacked
+      - name: Check Ubuntu package and desktop entry
+        run: |
+          package=release/tora-text-amd64.deb
+          test "$(dpkg-deb -f "$package" Architecture)" = amd64
+          test "$(dpkg-deb -f "$package" Version)" = "$(node -p "require('./package.json').version")"
+          dpkg-deb -x "$package" release/deb-check
+          test -f release/deb-check/usr/share/applications/com.toratext.app.desktop
+          xvfb-run -a npm run test:packaged -- release/deb-check/opt/ToraText/tora-text
+      - name: Upload Ubuntu installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: ToraText-ubuntu-amd64
+          path: release/tora-text-amd64.deb
+          if-no-files-found: error
+
+      - name: Upload Linux test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-test-diagnostics
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
+  windows-release:
+    needs: quality
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:e2e
+      - run: npm run dist -- --win nsis --x64
+      - run: npm run test:packaged -- release/win-unpacked/ToraText.exe
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: ToraText-windows-x64
+          path: release/ToraText-Setup-x64.exe
+          if-no-files-found: error
+
+      - name: Upload Windows test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-test-diagnostics
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
